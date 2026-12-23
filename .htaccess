@@ -1,0 +1,9 @@
+Options -Indexes
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^(?:data|storage)(?:/|$) - [F,L,NC]
+  RewriteRule \.(?:sqlite|db|env|ini)$ - [F,L,NC]
+</IfModule>
+<FilesMatch "^(?:\.env.*|.*\.(?:sqlite|db|ini))$">
+  Require all denied
+</FilesMatch>
